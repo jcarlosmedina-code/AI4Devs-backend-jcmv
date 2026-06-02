@@ -189,6 +189,26 @@ async function main() {
     },
   });
 
+  const candidate4 = await prisma.candidate.create({
+    data: {
+      firstName: 'Laura',
+      lastName: 'Gómez',
+      email: 'laura.gomez@example.com',
+      phone: '5556667777',
+      address: 'Calle Falsa 123',
+    },
+  });
+
+  const candidate5 = await prisma.candidate.create({
+    data: {
+      firstName: 'Miguel',
+      lastName: 'Ángel',
+      email: 'miguel.angel@example.com',
+      phone: '8889990000',
+      address: 'Avenida Siempre Viva 742',
+    },
+  });
+
   // Create Interview Types
   const interviewType1 = await prisma.interviewType.create({
     data: {
@@ -297,6 +317,23 @@ async function main() {
     },
   });
 
+  const application5 = await prisma.application.create({
+    data: {
+      positionId: position1.id,
+      candidateId: candidate4.id,
+      applicationDate: new Date(),
+      currentInterviewStep: interviewStep3.id,
+    },
+  });
+
+  const application6 = await prisma.application.create({
+    data: {
+      positionId: position1.id,
+      candidateId: candidate5.id,
+      applicationDate: new Date(),
+      currentInterviewStep: interviewStep1.id,
+    },
+  });
 
   // Create Interviews
   await prisma.interview.createMany({

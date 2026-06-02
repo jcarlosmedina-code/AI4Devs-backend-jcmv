@@ -105,3 +105,13 @@ export const validateCandidateData = (data: any) => {
         validateCV(data.cv);
     }
 };
+
+// Validación para actualización de etapa del candidato (Kanban)
+export const validateStageUpdateData = (data: any) => {
+    if (!data.applicationId || typeof data.applicationId !== 'number') {
+        throw new Error('El campo applicationId es obligatorio y debe ser un número');
+    }
+    if (!data.currentInterviewStep || typeof data.currentInterviewStep !== 'number') {
+        throw new Error('El campo currentInterviewStep es obligatorio y debe ser un número');
+    }
+};
